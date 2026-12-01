@@ -1,3 +1,5 @@
+// 비슷한 기술끼리 붙여서 나열해요
+// (프레임워크 → 언어 → 마크업·스타일 → 상태 관리 → 통신 → 백엔드 → 버전 관리·배포 → 협업 → 분석)
 export const techTags = [
   'React',
   'Next.js',
@@ -5,13 +7,18 @@ export const techTags = [
   'TypeScript',
   'HTML5',
   'CSS3 / SCSS',
+  'Tailwind CSS',
   'Emotion',
   'Jotai',
   'Mobx',
   'Redux',
   'React Query',
   'Axios',
+  'WebSocket',
+  'Supabase',
   'github / gitLab',
+  'GitHub Actions',
+  'Vercel',
   'WIKI',
   'JIRA',
   'GA',

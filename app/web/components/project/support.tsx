@@ -83,4 +83,25 @@ export const projects: projectType[] = [
     live: 'https://kgrsq.vercel.app',
     inDevelopment: false,
   },
+  {
+    id: '05',
+    title: '증시 캘린더 — 한국·미국 증시 일정 캘린더',
+    description: [
+      '네 마녀의 날·FOMC·CPI 등 증시 변동성 일정을 월별 캘린더와 변동성 지도로 시각화',
+      '금리 결정 확률·컨센서스 등 시장 예상과 지난 일정의 실제 발표 결과, 용어 풀이 제공',
+      'GitHub Actions + Claude가 매일 00시 웹 검색으로 데이터 갱신 후 Vercel 자동 배포',
+    ],
+    stack: [
+      'Next.js',
+      'TypeScript',
+      'Tailwind',
+      'Claude-Code',
+      'GitHub-Actions',
+      'GitHub',
+      'Vercel',
+    ],
+    github: 'https://github.com/nicecath3/stock-calendar',
+    live: 'https://kgrstock.vercel.app',
+    inDevelopment: false,
+  },
 ];

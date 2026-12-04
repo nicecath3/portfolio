@@ -17,7 +17,7 @@
 
 - **About Me** — 타이핑 애니메이션으로 역할 소개, 코드 블록 스타일 UI 카드
 - **기술 스택** — 보유 기술 태그 목록
-- **경력** — 재직 기간 및 프로젝트별 담당 업무 카드
+- **경력** — 재직 기간 및 프로젝트별 담당 업무 카드, 실제 화면 캡처 갤러리와 라이트박스(키보드 내비게이션, 모달 접근성 지원) 제공
 - **개인 프로젝트** — 사이드 프로젝트 카드 목록
 - **Contact** — Resend API 연동 이메일 문의 폼
 - **SEO** — metadata, sitemap.xml, robots.txt 설정
@@ -40,11 +40,11 @@
 ## 📁 프로젝트 구조
 
 ```
+middleware.ts                 # "/" 요청을 "/web"으로 리다이렉트
 app/
 ├── layout.tsx              # 루트 레이아웃, metadata 설정
 ├── sitemap.ts              # 사이트맵 자동 생성
 ├── robots.ts               # 크롤러 접근 설정
-├── middleware.ts           # 라우팅 미들웨어
 └── web/
     ├── page.tsx            # 메인 페이지
     ├── layout/
@@ -53,11 +53,14 @@ app/
     ├── components/
     │   ├── aboutMe/        # 타이핑 애니메이션 소개
     │   ├── skills/         # 기술 스택 태그
-    │   ├── experience/     # 경력 카드
+    │   ├── experience/     # 경력 카드 + 화면 캡처 갤러리/라이트박스(lightbox.tsx)
     │   ├── project/        # 개인 프로젝트 카드
     │   ├── contact/        # 이메일 문의 폼
     │   └── sectionHeader/  # 공통 섹션 헤더
     └── api/contact/        # Resend 이메일 전송 API Route
+
+public/
+└── experience/             # 경력 갤러리용 화면 캡처 이미지 (민감정보 모자이크 처리됨)
 ```
 
 > 각 컴포넌트 폴더 내 `support.tsx`에 데이터를 분리해, 컴포넌트는 렌더링만 담당하는 구조로 설계했습니다.

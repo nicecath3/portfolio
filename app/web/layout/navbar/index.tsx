@@ -7,6 +7,7 @@ import './navbar.scss';
 
 export const NavBar = () => {
   const [active, setActive] = useState('');
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const sections = document.querySelectorAll('section[id]');
@@ -34,7 +35,8 @@ export const NavBar = () => {
     <nav className="nav_style">
       <div className="nav_container">
         <a href="#" className="nav_logo">
-          <span>KGR.portfolio</span>
+          <span className="nav_logo_mark">KGR</span>
+          <span>portfolio board</span>
         </a>
 
         <div className="nav_items">
@@ -48,7 +50,34 @@ export const NavBar = () => {
             </a>
           ))}
         </div>
+
+        <button
+          type="button"
+          className={`nav_menu_btn ${menuOpen ? 'open' : ''}`}
+          aria-label="메뉴 열기"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((prev) => !prev)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
       </div>
+
+      {menuOpen && (
+        <div className="nav_mobile_menu">
+          {navItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className={`nav_mobile_item ${active.includes(item.href) ? 'active' : ''}`}
+              onClick={() => setMenuOpen(false)}
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      )}
     </nav>
   );
 };

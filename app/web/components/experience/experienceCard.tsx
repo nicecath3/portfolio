@@ -1,67 +1,132 @@
+'use client';
+
+import { useState } from 'react';
 import {
   experienceProject,
   experienceType,
 } from '@/app/web/components/experience/support';
+import { Lightbox } from '@/app/web/components/experience/lightbox';
 
 interface propsType {
   exp: experienceType;
 }
 
+const statSplitRegex = /(\d+(?:[.,]\d+)?%)/g;
+const statTestRegex = /^\d+(?:[.,]\d+)?%$/;
+
+const renderWithStats = (text: string) => {
+  return text.split(statSplitRegex).map((part, idx) =>
+    statTestRegex.test(part) ? (
+      <span key={idx} className="stat-chip">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+};
+
+const THUMB_PREVIEW_COUNT = 4;
+
 export const ExperienceCard = (props: propsType) => {
   const { exp } = props;
+  const projects = experienceProject.filter((f) => f.id === exp.id);
+  const [lightbox, setLightbox] = useState<{
+    images: string[];
+    title: string;
+    index: number;
+  } | null>(null);
 
   return (
     <div className="experience-card border-glow">
-      <div>
-        <span className="experience-card__number">{exp.id}</span>
+      <div className="experience-card__meta">
+        <span className="issue-key experience-card__key">EXP-{exp.id}</span>
         <span className="experience-card__type">{exp.type}</span>
       </div>
 
-      <div>
+      <div className="experience-card__body">
         <div className="experience-card__header">
-          <div>
-            <h3 className="experience-card__company">
-              {exp.company}
-              {exp.note && (
-                <span className="experience-card__note">{exp.note}</span>
-              )}
-            </h3>
-          </div>
+          <h3 className="experience-card__company">{exp.company}</h3>
           <span className="experience-card__period">{exp.period}</span>
         </div>
 
-        {experienceProject
-          .filter((f) => f.id === exp.id)
-          .map((project, pIdx, arr) => {
-            return (
-              <div
-                style={{
-                  marginBottom: pIdx === arr.length - 1 ? '0' : '30px',
-                }}
-                key={pIdx}
-              >
-                <p className="experience-card__desc">{project.name}</p>
+        <div className="experience-card__projects">
+          {projects.map((project, pIdx) => {
+            const hasShots = !!project.screenshots?.length;
 
-                <ul className="experience-card__tasks">
+            return (
+              <div className="experience-ticket" key={pIdx}>
+                <p className="experience-ticket__name">{project.name}</p>
+
+                <ul className="experience-ticket__tasks">
                   {project.tasks.map((task) => (
-                    <li key={task} className="experience-card__task">
-                      <span className="experience-card__task-bullet">▹</span>
-                      {task}
+                    <li key={task} className="experience-ticket__task">
+                      <span className="experience-ticket__check">✓</span>
+                      <span>{renderWithStats(task)}</span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="tech-tags" style={{ marginTop: '16px' }}>
+                <div className="tech-tags experience-ticket__tags">
                   {project.stack.map((tech) => (
                     <span key={tech} className="tech-badge">
                       {tech}
                     </span>
                   ))}
                 </div>
+
+                {hasShots && (
+                  <div className="experience-ticket__shots">
+                    {project.screenshots!
+                      .slice(0, THUMB_PREVIEW_COUNT)
+                      .map((src, sIdx) => {
+                        const remaining =
+                          project.screenshots!.length - THUMB_PREVIEW_COUNT;
+                        const isLastVisible =
+                          sIdx === THUMB_PREVIEW_COUNT - 1 && remaining > 0;
+
+                        return (
+                          <button
+                            type="button"
+                            key={src}
+                            className="experience-ticket__shot"
+                            onClick={() =>
+                              setLightbox({
+                                images: project.screenshots!,
+                                title: project.name,
+                                index: sIdx,
+                              })
+                            }
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={src} alt={`${project.name} 화면 캡처`} />
+                            {isLastVisible && (
+                              <span className="experience-ticket__shot-more">
+                                +{remaining}
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })}
+                  </div>
+                )}
               </div>
             );
           })}
+        </div>
       </div>
+
+      {lightbox && (
+        <Lightbox
+          images={lightbox.images}
+          index={lightbox.index}
+          title={lightbox.title}
+          onClose={() => setLightbox(null)}
+          onNavigate={(nextIndex) =>
+            setLightbox((prev) => (prev ? { ...prev, index: nextIndex } : prev))
+          }
+        />
+      )}
     </div>
   );
 };

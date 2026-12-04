@@ -8,7 +8,7 @@ import { ExperienceCard } from '@/app/web/components/experience/experienceCard';
 
 export const Experience = () => {
   return (
-    <section id="experience" style={{ padding: '120px 24px' }}>
+    <section id="experience" className="section-pad section-pad--alt">
       <div className="section-container">
         <SectionHeader title="경력" />
         <div className="experience-list">

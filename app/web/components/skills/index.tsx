@@ -6,7 +6,7 @@ import { techTags } from '@/app/web/components/skills/support';
 
 export const Skills = () => {
   return (
-    <section id="skills" style={{ padding: '120px 24px' }}>
+    <section id="skills" className="section-pad">
       <div className="section-container">
         <SectionHeader title="기술 스택" />
 

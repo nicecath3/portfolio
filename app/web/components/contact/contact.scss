@@ -144,3 +144,16 @@
     transform: translateY(-2px);
   }
 }
+
+@media (max-width: 900px) {
+  .grid-container {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}
+
+@media (max-width: 640px) {
+  .contact_right_card {
+    padding: 24px;
+  }
+}

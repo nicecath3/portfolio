@@ -1,6 +1,34 @@
+.section_header {
+  margin-bottom: 48px;
+
+  .line-accent {
+    margin-top: 16px;
+  }
+
+  &_kicker {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    color: var(--accent-cyan);
+    margin-bottom: 8px;
+  }
+
+}
+
 .section_title {
   font-size: 2.2rem;
   font-weight: 700;
   color: var(--text-primary);
   line-height: 1.1;
+}
+
+@media (max-width: 640px) {
+  .section_header {
+    margin-bottom: 32px;
+  }
+
+  .section_title {
+    font-size: 1.6rem;
+  }
 }

@@ -9,45 +9,34 @@ export const ProjectCard = (props: propsType) => {
 
   return (
     <div className="border-glow project_card">
-      <div>
-        <span className={'project_number'}>{project.id}</span>
+      <h3 className="project_title">{project.title}</h3>
+
+      <ul className="project_desc_list">
+        {project.description.map((text, tIdx) => (
+          <li className="project_desc" key={tIdx}>
+            <span className="project_desc__check">✓</span>
+            {text}
+          </li>
+        ))}
+      </ul>
+
+      <div className="project_tags">
+        {project.stack.map((tech) => (
+          <span key={tech} className="tech-badge">
+            {tech}
+          </span>
+        ))}
       </div>
 
-      <div>
-        <div className={'project_title_wrap'}>
-          <h3 className={'project_title'}>{project.title}</h3>
-          {project.inDevelopment && (
-            <span className={'project_inDevelopment'}>in development</span>
-          )}
-        </div>
-
-        {project.description.map((text, tIdx) => {
-          return (
-            <p className={'project_desc'} key={tIdx}>
-              <span className="experience-card__task-bullet">▹</span>
-              {text}
-            </p>
-          );
-        })}
-
-        <div className={'project_tags'}>
-          {project.stack.map((tech) => (
-            <span key={tech} className="tech-badge">
-              {tech}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <div className={'project_links'}>
+      <div className="project_links">
         {!!project.github && (
           <a
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
-            className={'project_link_github'}
+            className="project_link_github"
           >
-            <span>⌥</span> github
+            <span>⌥</span> GitHub
           </a>
         )}
 
@@ -56,9 +45,9 @@ export const ProjectCard = (props: propsType) => {
             href={project.live}
             target="_blank"
             rel="noopener noreferrer"
-            className={'project_link_live'}
+            className="project_link_live"
           >
-            <span>↗</span> live
+            <span>↗</span> Live
           </a>
         )}
       </div>

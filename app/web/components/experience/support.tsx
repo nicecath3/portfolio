@@ -3,7 +3,6 @@ export interface experienceType {
   company: string;
   period: string;
   type: string;
-  note?: string;
 }
 
 export interface experienceProjectType {
@@ -11,7 +10,14 @@ export interface experienceProjectType {
   name: string;
   tasks: string[];
   stack: string[];
+  screenshots?: string[];
 }
+
+const buildScreenshots = (folder: string, count: number) =>
+  Array.from(
+    { length: count },
+    (_, i) => `/experience/${folder}/shot-${String(i + 1).padStart(2, '0')}.png`,
+  );
 
 export const experiences: experienceType[] = [
   {
@@ -19,7 +25,6 @@ export const experiences: experienceType[] = [
     company: '더존비앤에프. Frontend Developer',
     period: '2023.01.16 — 2026.04.30',
     type: '정규직',
-    note: '필요 시 사이트 이미지파일 제공 가능',
   },
 ];
 
@@ -43,6 +48,7 @@ export const experienceProject: experienceProjectType[] = [
       'Axios',
       'GA',
     ],
+    screenshots: buildScreenshots('porterzone', 13),
   },
   {
     id: '01',
@@ -60,6 +66,7 @@ export const experienceProject: experienceProjectType[] = [
       'Axios',
       'GA',
     ],
+    screenshots: buildScreenshots('officecare', 6),
   },
   {
     id: '01',
@@ -70,11 +77,13 @@ export const experienceProject: experienceProjectType[] = [
       '주문/결제, 클레임 프로세스 관련 페이지 담당',
     ],
     stack: ['React', 'JavaScript', 'MobX', 'Emotion', 'Axios'],
+    screenshots: buildScreenshots('backoffice', 11),
   },
   {
     id: '01',
     name: '아마란스_통합 업무 플랫폼',
     tasks: ['포털 메인 페이지 포틀릿 설정/포틀릿 서비스 제공'],
     stack: ['React', 'JavaScript', 'Redux', 'Axios'],
+    screenshots: buildScreenshots('amaranth', 4),
   },
 ];

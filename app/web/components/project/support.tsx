@@ -5,7 +5,6 @@ export interface projectType {
   stack: string[];
   github: string;
   live: string;
-  inDevelopment: boolean;
 }
 
 export const projects: projectType[] = [
@@ -24,7 +23,6 @@ export const projects: projectType[] = [
     ],
     github: 'https://github.com/nicecath3/portfolio',
     live: 'https://kgrportfolio.vercel.app/web',
-    inDevelopment: false,
   },
   {
     id: '02',
@@ -37,7 +35,6 @@ export const projects: projectType[] = [
     stack: ['Next.js', 'TypeScript', 'SCSS', 'WebSocket', 'GitHub', 'Vercel'],
     github: 'https://github.com/nicecath3/crypto-dashboard',
     live: 'https://kgrcrypto.vercel.app',
-    inDevelopment: false,
   },
   {
     id: '03',
@@ -60,7 +57,6 @@ export const projects: projectType[] = [
     ],
     github: 'https://github.com/nicecath3/random-trip',
     live: 'https://kgrrt.vercel.app',
-    inDevelopment: false,
   },
   {
     id: '04',
@@ -81,7 +77,6 @@ export const projects: projectType[] = [
     ],
     github: 'https://github.com/nicecath3/skincare-quiz',
     live: 'https://kgrsq.vercel.app',
-    inDevelopment: false,
   },
   {
     id: '05',
@@ -102,6 +97,5 @@ export const projects: projectType[] = [
     ],
     github: 'https://github.com/nicecath3/stock-calendar',
     live: 'https://kgrstock.vercel.app',
-    inDevelopment: false,
   },
 ];

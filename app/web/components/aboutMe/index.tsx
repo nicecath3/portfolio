@@ -83,6 +83,7 @@ export const AboutMe = () => {
                   }}
                 />
               ))}
+              <span className="code_issue_key">KGR-1</span>
               <span className={'filename'}>developer.tsx</span>
             </div>
 

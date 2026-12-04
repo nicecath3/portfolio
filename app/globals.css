@@ -7,11 +7,12 @@
   --border: rgba(99, 179, 237, 0.15);
   --border-glow: rgba(99, 179, 237, 0.4);
   --accent-blue: #63b3ed;
-  --accent-cyan: #d4cfc9;
+  --accent-cyan: #4c9aff;
   --accent-green: #00ff88;
   --text-primary: #e8f4fd;
   --text-secondary: #8bacc4;
   --text-muted: #4a6a85;
+  --status-done: #36b37e;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
   --font-sans: 'Space Grotesk', 'Syne', sans-serif;
 }
@@ -59,14 +60,6 @@ body {
   box-shadow: 0 0 30px rgba(99, 179, 237, 0.15), inset 0 0 30px rgba(99, 179, 237, 0.05);
 }
 
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue), var(--accent-green));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
 /* Terminal cursor blink */
 @keyframes blink {
   0%, 100% { opacity: 1; }
@@ -109,4 +102,37 @@ body {
   width: 40px;
   height: 2px;
   background: linear-gradient(90deg, var(--accent-cyan), transparent);
+}
+
+/* Board world: issue keys, status pills, metric readouts */
+.issue-key {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.stat-chip {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--accent-blue);
+  background: rgba(99, 179, 237, 0.12);
+  padding: 1px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* Shared responsive section padding */
+.section-pad {
+  padding: 140px 24px;
+}
+
+.section-pad--alt {
+  background: var(--bg-secondary);
+}
+
+@media (max-width: 640px) {
+  .section-pad {
+    padding: 80px 20px;
+  }
 }

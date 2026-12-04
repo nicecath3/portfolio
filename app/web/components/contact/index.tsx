@@ -37,7 +37,7 @@ export const Contact = () => {
   };
 
   return (
-    <section id="contact" style={{ padding: '120px 24px' }}>
+    <section id="contact" className="section-pad section-pad--alt">
       <div className="contact_container">
         <SectionHeader title="Contact" />
 

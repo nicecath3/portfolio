@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 interface propsType {
   images: string[];
@@ -12,6 +12,17 @@ interface propsType {
 
 export const Lightbox = (props: propsType) => {
   const { images, index, title, onClose, onNavigate } = props;
+  const containerRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    closeButtonRef.current?.focus();
+
+    return () => {
+      previouslyFocused?.focus();
+    };
+  }, []);
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -19,6 +30,23 @@ export const Lightbox = (props: propsType) => {
       if (e.key === 'ArrowRight') onNavigate((index + 1) % images.length);
       if (e.key === 'ArrowLeft')
         onNavigate((index - 1 + images.length) % images.length);
+
+      if (e.key === 'Tab' && containerRef.current) {
+        const focusable = containerRef.current.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
 
     document.addEventListener('keydown', handleKey);
@@ -26,7 +54,14 @@ export const Lightbox = (props: propsType) => {
   }, [index, images.length, onClose, onNavigate]);
 
   return (
-    <div className="lightbox" onClick={onClose}>
+    <div
+      className="lightbox"
+      onClick={onClose}
+      ref={containerRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+    >
       <div className="lightbox__bar">
         <span className="issue-key lightbox__title">{title}</span>
         <span className="lightbox__count">
@@ -37,6 +72,7 @@ export const Lightbox = (props: propsType) => {
           className="lightbox__close"
           onClick={onClose}
           aria-label="닫기"
+          ref={closeButtonRef}
         >
           ✕
         </button>

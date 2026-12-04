@@ -25,12 +25,11 @@
 
   &__type {
     font-family: var(--font-mono);
-    font-size: 0.62rem;
+    font-size: 0.7rem;
     color: var(--accent-cyan);
     border: 1px solid var(--accent-cyan);
     padding: 2px 8px;
     border-radius: 2px;
-    opacity: 0.8;
     display: inline-block;
     width: fit-content;
   }
@@ -52,7 +51,7 @@
 
   &__period {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.8rem;
     color: var(--text-muted);
     white-space: nowrap;
   }
@@ -65,10 +64,8 @@
 }
 
 .experience-ticket {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 18px;
+  border-left: 2px solid var(--border);
+  padding: 4px 0 4px 18px;
 
   &__name {
     color: var(--text-primary);

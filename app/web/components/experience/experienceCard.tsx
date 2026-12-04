@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import {
   experienceProject,
   experienceType,
@@ -98,8 +99,13 @@ export const ExperienceCard = (props: propsType) => {
                               })
                             }
                           >
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={src} alt={`${project.name} 화면 캡처`} />
+                            <Image
+                              src={src}
+                              alt={`${project.name} 화면 캡처`}
+                              fill
+                              sizes="(max-width: 640px) 25vw, 150px"
+                              loading="lazy"
+                            />
                             {isLastVisible && (
                               <span className="experience-ticket__shot-more">
                                 +{remaining}

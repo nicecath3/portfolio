@@ -12,34 +12,52 @@ import { sendMessage } from '@/app/web/api/contact';
 export const Contact = () => {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
   const [emailError, setEmailError] = useState(false);
+  const [sendError, setSendError] = useState(false);
+
+  const missingField = !form.name
+    ? '이름'
+    : !form.email
+      ? '이메일'
+      : !form.message
+        ? '메시지'
+        : null;
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
-    e.target.name === 'email' && emailError && setEmailError(false);
+    if (e.target.name === 'email' && emailError) setEmailError(false);
+    if (sendError) setSendError(false);
 
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = () => {
-    if (verifyEmail(form.email)) {
-      sendMessage(form)
-        .then(() => {
-          setSent(true);
-        })
-        .catch(() => {
-          alert('메세지 전송에 실패하였습니다.');
-        });
-    } else {
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!verifyEmail(form.email)) {
       setEmailError(true);
+      return;
     }
+
+    setSending(true);
+    sendMessage(form)
+      .then(() => {
+        setSent(true);
+      })
+      .catch(() => {
+        setSendError(true);
+      })
+      .finally(() => {
+        setSending(false);
+      });
   };
 
   return (
     <section id="contact" className="section-pad section-pad--alt">
       <div className="contact_container">
-        <SectionHeader title="Contact" />
+        <SectionHeader title="문의" />
 
         <div className={'grid-container'}>
           <div>
@@ -63,7 +81,7 @@ export const Contact = () => {
                       {item.label}
                     </div>
 
-                    {item.label === 'github' ? (
+                    {item.label === 'github' && (
                       <a
                         href={'https://github.com/nicecath3?tab=repositories'}
                         target="_blank"
@@ -72,8 +90,22 @@ export const Contact = () => {
                       >
                         {item.value}
                       </a>
-                    ) : (
-                      <div className="contact_left_mono_text">{item.value}</div>
+                    )}
+                    {item.label === 'email' && (
+                      <a
+                        href={`mailto:${item.value}`}
+                        className="contact_left_mono_text"
+                      >
+                        {item.value}
+                      </a>
+                    )}
+                    {item.label === 'tel' && (
+                      <a
+                        href={`tel:${item.value.replace(/-/g, '')}`}
+                        className="contact_left_mono_text"
+                      >
+                        {item.value}
+                      </a>
                     )}
                   </div>
                 </div>
@@ -83,77 +115,102 @@ export const Contact = () => {
 
           <div className="border-glow contact_right_card">
             {sent ? (
-              <div className={'send_success'}>
+              <div className={'send_success'} role="status">
                 <div className={'accent_title'}>✓</div>
                 <p className={'mono_accent'}>메시지가 전송되었습니다!</p>
                 <p className={'mono_muted'}>빠르게 답변 드리겠습니다.</p>
+                <button
+                  type="button"
+                  className={'contact_right_reset'}
+                  onClick={() => {
+                    setForm({ name: '', email: '', message: '' });
+                    setSent(false);
+                  }}
+                >
+                  메시지 더 보내기
+                </button>
               </div>
             ) : (
-              <div className={'contact_right_write'}>
+              <form className={'contact_right_write'} onSubmit={handleSubmit}>
                 <div>
-                  <label className={'mono_label_block'}>name</label>
+                  <label className={'mono_label_block'} htmlFor="contact-name">
+                    name
+                  </label>
                   <input
+                    id="contact-name"
                     name="name"
                     value={form.name}
                     onChange={handleChange}
                     placeholder="이름"
                     className={'contact_right_input'}
-                    onBlur={(e) => {
-                      e.target.style.borderColor = 'var(--border)';
-                      e.target.style.boxShadow = 'none';
-                    }}
                   />
                 </div>
 
                 <div>
-                  <label className={'mono_label_block'}>email</label>
+                  <label className={'mono_label_block'} htmlFor="contact-email">
+                    email
+                  </label>
                   <input
+                    id="contact-email"
                     name="email"
                     value={form.email}
                     onChange={handleChange}
                     placeholder="hello@example.com"
                     className={'contact_right_input'}
-                    onBlur={(e) => {
-                      e.target.style.borderColor = 'var(--border)';
-                      e.target.style.boxShadow = 'none';
-                    }}
+                    aria-invalid={emailError}
+                    aria-describedby={emailError ? 'contact-email-error' : undefined}
                   />
                   {emailError && (
-                    <label
-                      className={'mono_label_block'}
-                      style={{ color: 'red' }}
+                    <p
+                      id="contact-email-error"
+                      className={'mono_label_block field_error'}
                     >
                       이메일 형식을 확인해주세요.
-                    </label>
+                    </p>
                   )}
                 </div>
 
                 <div>
-                  <label className={'mono_label_block'}>message</label>
+                  <label className={'mono_label_block'} htmlFor="contact-message">
+                    message
+                  </label>
                   <textarea
+                    id="contact-message"
                     name="message"
                     value={form.message}
                     onChange={handleChange}
                     placeholder="안녕하세요!"
                     rows={5}
                     className={'contact_right_input'}
-                    onBlur={(e) => {
-                      e.target.style.borderColor = 'var(--border)';
-                      e.target.style.boxShadow = 'none';
-                    }}
                   />
                 </div>
 
+                {sendError && (
+                  <p className={'field_error'} role="alert">
+                    메시지 전송에 실패했습니다. 잠시 후 다시 시도해주세요.
+                  </p>
+                )}
+
+                {!sending && !emailError && missingField && (
+                  <p className={'mono_muted contact_right_hint'}>
+                    {missingField}을(를) 입력해주세요.
+                  </p>
+                )}
+
                 <button
-                  onClick={handleSubmit}
+                  type="submit"
                   className={'contact_right_btn'}
                   disabled={
-                    !form.name || !form.email || !form.message || emailError
+                    !form.name ||
+                    !form.email ||
+                    !form.message ||
+                    emailError ||
+                    sending
                   }
                 >
-                  보내기
+                  {sending ? '전송 중...' : '보내기'}
                 </button>
-              </div>
+              </form>
             )}
           </div>
         </div>

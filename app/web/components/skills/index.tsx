@@ -2,7 +2,7 @@
 
 import { SectionHeader } from '@/app/web/components/sectionHeader';
 import './skills.scss';
-import { techTags } from '@/app/web/components/skills/support';
+import { techGroups } from '@/app/web/components/skills/support';
 
 export const Skills = () => {
   return (
@@ -18,11 +18,18 @@ export const Skills = () => {
             padding: '28px',
           }}
         >
-          <div className={'tech-tags'}>
-            {techTags.map((tag) => (
-              <span key={tag} className="tech-badge">
-                {tag}
-              </span>
+          <div className={'tech-groups'}>
+            {techGroups.map((group) => (
+              <div key={group.category} className={'tech-group'}>
+                <span className={'tech-group_label'}>{group.category}</span>
+                <div className={'tech-tags'}>
+                  {group.tags.map((tag) => (
+                    <span key={tag} className="tech-badge">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </div>

@@ -8,11 +8,13 @@
   --border-glow: rgba(99, 179, 237, 0.4);
   --accent-blue: #63b3ed;
   --accent-cyan: #4c9aff;
-  --accent-green: #00ff88;
+  --accent-cyan-rgb: 76, 154, 255;
   --text-primary: #e8f4fd;
   --text-secondary: #8bacc4;
   --text-muted: #7a9ab5;
   --status-done: #36b37e;
+  --status-done-rgb: 54, 179, 126;
+  --status-error: #ff6b6b;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
   --font-sans: 'Space Grotesk', 'Syne', sans-serif;
 }
@@ -47,7 +49,7 @@ body {
 
 /* Glow effects */
 .glow-blue { text-shadow: 0 0 20px rgba(99, 179, 237, 0.6); }
-.glow-cyan { text-shadow: 0 0 20px rgba(0, 212, 255, 0.6); }
+.glow-cyan { text-shadow: 0 0 20px rgba(var(--accent-cyan-rgb), 0.6); }
 .glow-green { text-shadow: 0 0 20px rgba(0, 255, 136, 0.6); }
 
 .border-glow {
@@ -71,19 +73,17 @@ body {
   color: var(--accent-cyan);
 }
 
-/* Scan line effect */
-@keyframes scanline {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(100vh); }
-}
-
 /* Fade in up */
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(30px); }
   to { opacity: 1; transform: translateY(0); }
 }
-.animate-fade-up {
-  animation: fadeInUp 0.7s ease forwards;
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-blink::after {
+    animation: none;
+    opacity: 1;
+  }
 }
 
 /* Noise texture overlay */

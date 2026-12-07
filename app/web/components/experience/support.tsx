@@ -31,11 +31,11 @@ export const experiences: experienceType[] = [
 export const experienceProject: experienceProjectType[] = [
   {
     id: '01',
-    name: '더포터존_이커머스 플랫폼',
+    name: '더포터존 — 이커머스 플랫폼',
     tasks: [
       '공통 컴포넌트 개선을 통한 개발 생산성 향상',
       '장바구니, 결제UX 개선을 통한 이탈률 감소',
-      '카카오페이 기능 도입을 통한 결제 방식 지원_25~26년도 전체 주문건의 39%(오피스케어 주문 건 포함)',
+      '카카오페이 기능 도입을 통한 결제 방식 지원 — 25~26년도 전체 주문건의 39%(오피스케어 주문 건 포함)',
       '모바일 디바이스 대응 전용 페이지 구축으로 사용자 이용 편의성 향상',
       '장바구니 ~ 주문/결제 프로세스 관련 페이지 담당',
     ],
@@ -52,9 +52,9 @@ export const experienceProject: experienceProjectType[] = [
   },
   {
     id: '01',
-    name: '오피스케어_이커머스 플랫폼',
+    name: '오피스케어 — 이커머스 플랫폼',
     tasks: [
-      '‘아마란스’ 내 ‘오피스케어’ 이커머스 구축을 통해 사용자 접근성 개선 및 매출 증대 기여_ 25~26년도 전체 주문건의 45%',
+      '‘아마란스’ 내 ‘오피스케어’ 이커머스 구축을 통해 사용자 접근성 개선 및 매출 증대 기여 — 25~26년도 전체 주문건의 45%',
       '장바구니 ~ 주문/결제 프로세스 관련 페이지 담당',
     ],
     stack: [
@@ -81,7 +81,7 @@ export const experienceProject: experienceProjectType[] = [
   },
   {
     id: '01',
-    name: '아마란스_통합 업무 플랫폼',
+    name: '아마란스 — 통합 업무 플랫폼',
     tasks: ['포털 메인 페이지 포틀릿 설정/포틀릿 서비스 제공'],
     stack: ['React', 'JavaScript', 'Redux', 'Axios'],
     screenshots: buildScreenshots('amaranth', 4),

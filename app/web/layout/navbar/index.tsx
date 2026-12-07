@@ -14,11 +14,13 @@ export const NavBar = () => {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActive(`#${entry.target.id}`);
-          }
-        });
+        const mostVisible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (mostVisible) {
+          setActive(`#${mostVisible.target.id}`);
+        }
       },
       {
         rootMargin: '-40% 0px -60% 0px', // 화면 중간쯤 왔을때 활성화
@@ -30,6 +32,17 @@ export const NavBar = () => {
 
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+
+    document.addEventListener('keydown', handleKey);
+    return () => document.removeEventListener('keydown', handleKey);
+  }, [menuOpen]);
 
   return (
     <nav className="nav_style">
@@ -54,7 +67,7 @@ export const NavBar = () => {
         <button
           type="button"
           className={`nav_menu_btn ${menuOpen ? 'open' : ''}`}
-          aria-label="메뉴 열기"
+          aria-label={menuOpen ? '메뉴 닫기' : '메뉴 열기'}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((prev) => !prev)}
         >

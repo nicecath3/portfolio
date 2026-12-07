@@ -20,7 +20,7 @@ export const ProjectCard = (props: propsType) => {
         ))}
       </ul>
 
-      <div className="project_tags">
+      <div className="tech-tags project_tags">
         {project.stack.map((tech) => (
           <span key={tech} className="tech-badge">
             {tech}

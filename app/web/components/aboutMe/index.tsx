@@ -64,7 +64,7 @@ export const AboutMe = () => {
               개인 프로젝트
             </a>
             <a href="#contact" className={'about_me_contact_button'}>
-              contact
+              문의
             </a>
           </div>
         </div>
@@ -109,7 +109,7 @@ export const AboutMe = () => {
                 );
               })}
 
-              <CodeLine number={6} indent={0}>
+              <CodeLine number={codeLines.length + 2} indent={0}>
                 <span style={{ color: '#abb2bf' }}>{'}'}</span>
               </CodeLine>
             </div>

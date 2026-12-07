@@ -3,7 +3,7 @@
           linear-gradient(rgba(99, 179, 237, 0.03) 1px, transparent 1px),
           linear-gradient(90deg, rgba(99, 179, 237, 0.03) 1px, transparent 1px);
   background-size: 60px 60px;
-  padding: 140px 24px;
+  padding: 96px 24px;
   background-color: var(--bg-primary);
 
   .section_container {
@@ -39,6 +39,8 @@
   color: var(--text-primary);
   line-height: 1.4;
   text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 .project_desc_list {
@@ -113,9 +115,17 @@
   }
 }
 
+@media (min-width: 641px) and (max-width: 1024px) {
+  .grid_bg .section_container .projects_list .project_card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    max-width: calc(50% - 10px);
+    margin: 0 auto;
+  }
+}
+
 @media (max-width: 640px) {
   .grid_bg {
-    padding: 80px 20px;
+    padding: 64px 20px;
   }
 
   .grid_bg .section_container .projects_list {

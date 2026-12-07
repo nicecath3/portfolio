@@ -41,7 +41,6 @@ export const ExperienceCard = (props: propsType) => {
   return (
     <div className="experience-card border-glow">
       <div className="experience-card__meta">
-        <span className="issue-key experience-card__key">EXP-{exp.id}</span>
         <span className="experience-card__type">{exp.type}</span>
       </div>
 
@@ -91,6 +90,11 @@ export const ExperienceCard = (props: propsType) => {
                             type="button"
                             key={src}
                             className="experience-ticket__shot"
+                            aria-label={
+                              isLastVisible
+                                ? `${project.name} 화면 캡처 ${remaining}장 더보기`
+                                : undefined
+                            }
                             onClick={() =>
                               setLightbox({
                                 images: project.screenshots!,
@@ -104,7 +108,7 @@ export const ExperienceCard = (props: propsType) => {
                               alt={`${project.name} 화면 캡처`}
                               fill
                               sizes="(max-width: 640px) 25vw, 150px"
-                              loading="lazy"
+                              loading={pIdx === 0 && sIdx === 0 ? 'eager' : 'lazy'}
                             />
                             {isLastVisible && (
                               <span className="experience-ticket__shot-more">

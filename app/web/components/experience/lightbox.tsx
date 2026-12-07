@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import Image from 'next/image';
 
 interface propsType {
   images: string[];
@@ -27,6 +28,7 @@ export const Lightbox = (props: propsType) => {
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      if (images.length === 0) return;
       if (e.key === 'ArrowRight') onNavigate((index + 1) % images.length);
       if (e.key === 'ArrowLeft')
         onNavigate((index - 1 + images.length) % images.length);
@@ -101,13 +103,16 @@ export const Lightbox = (props: propsType) => {
         </svg>
       </button>
 
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={images[index]}
-        alt={`${title} 스크린샷 ${index + 1}`}
-        className="lightbox__image"
-        onClick={(e) => e.stopPropagation()}
-      />
+      <div className="lightbox__image-wrap">
+        <Image
+          src={images[index]}
+          alt={`${title} 스크린샷 ${index + 1}`}
+          fill
+          sizes="100vw"
+          className="lightbox__image"
+          onClick={(e) => e.stopPropagation()}
+        />
+      </div>
 
       <button
         type="button"

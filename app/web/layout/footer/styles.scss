@@ -28,6 +28,7 @@
 
     .text_color {
       color: var(--accent-cyan);
+      white-space: nowrap; // 이름이 줄 중간에서 갈라지지 않게
     }
   }
 }

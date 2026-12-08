@@ -20,7 +20,12 @@ export const Lightbox = (props: propsType) => {
     const previouslyFocused = document.activeElement as HTMLElement | null;
     closeButtonRef.current?.focus();
 
+    // 열려 있는 동안 뒤 페이지가 스크롤되지 않게 잠금
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     return () => {
+      document.body.style.overflow = prevOverflow;
       previouslyFocused?.focus();
     };
   }, []);
@@ -64,7 +69,7 @@ export const Lightbox = (props: propsType) => {
       aria-modal="true"
       aria-label={title}
     >
-      <div className="lightbox__bar">
+      <div className="lightbox__bar" onClick={(e) => e.stopPropagation()}>
         <span className="issue-key lightbox__title">{title}</span>
         <span className="lightbox__count">
           {index + 1} / {images.length}
@@ -110,7 +115,26 @@ export const Lightbox = (props: propsType) => {
           fill
           sizes="100vw"
           className="lightbox__image"
-          onClick={(e) => e.stopPropagation()}
+          onClick={(e) => {
+            // object-fit: contain의 여백(레터박스)을 누르면 배경처럼 닫히게 하고,
+            // 실제 그림 영역을 누를 때만 닫힘을 막음
+            const img = e.currentTarget;
+            if (!img.naturalWidth) {
+              e.stopPropagation();
+              return;
+            }
+            const rect = img.getBoundingClientRect();
+            const scale = Math.min(
+              rect.width / img.naturalWidth,
+              rect.height / img.naturalHeight,
+            );
+            const w = img.naturalWidth * scale;
+            const h = img.naturalHeight * scale;
+            const x = e.clientX - rect.left - (rect.width - w) / 2;
+            const y = e.clientY - rect.top - (rect.height - h) / 2;
+
+            if (x >= 0 && x <= w && y >= 0 && y <= h) e.stopPropagation();
+          }}
         />
       </div>
 

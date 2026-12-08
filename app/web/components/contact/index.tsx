@@ -9,20 +9,34 @@ import {
 } from '@/app/web/components/contact/support';
 import { sendMessage } from '@/app/web/api/contact';
 
+const CONTACT_EMAIL = 'nicecath3@gmail.com';
+
 export const Contact = () => {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [emailError, setEmailError] = useState(false);
   const [sendError, setSendError] = useState(false);
+  // 한 번이라도 거쳐 간 칸만 안내 — 입력 전부터 "입력해주세요"가 뜨지 않게
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
 
-  const missingField = !form.name
-    ? '이름'
-    : !form.email
-      ? '이메일'
-      : !form.message
-        ? '메시지'
-        : null;
+  const missingField =
+    touched.name && !form.name
+      ? '이름을'
+      : touched.email && !form.email
+        ? '이메일을'
+        : touched.message && !form.message
+          ? '메시지를'
+          : null;
+
+  const handleBlur = (
+    e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    const { name, value } = e.target;
+    setTouched((prev) => ({ ...prev, [name]: true }));
+
+    if (name === 'email' && value && !verifyEmail(value)) setEmailError(true);
+  };
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -124,6 +138,7 @@ export const Contact = () => {
                   className={'contact_right_reset'}
                   onClick={() => {
                     setForm({ name: '', email: '', message: '' });
+                    setTouched({});
                     setSent(false);
                   }}
                 >
@@ -131,7 +146,11 @@ export const Contact = () => {
                 </button>
               </div>
             ) : (
-              <form className={'contact_right_write'} onSubmit={handleSubmit}>
+              <form
+                className={'contact_right_write'}
+                onSubmit={handleSubmit}
+                noValidate
+              >
                 <div>
                   <label className={'mono_label_block'} htmlFor="contact-name">
                     name
@@ -139,8 +158,12 @@ export const Contact = () => {
                   <input
                     id="contact-name"
                     name="name"
+                    autoComplete="name"
+                    maxLength={50}
+                    aria-required="true"
                     value={form.name}
                     onChange={handleChange}
+                    onBlur={handleBlur}
                     placeholder="이름"
                     className={'contact_right_input'}
                   />
@@ -153,8 +176,14 @@ export const Contact = () => {
                   <input
                     id="contact-email"
                     name="email"
+                    type="email"
+                    inputMode="email"
+                    autoComplete="email"
+                    maxLength={254}
+                    aria-required="true"
                     value={form.email}
                     onChange={handleChange}
+                    onBlur={handleBlur}
                     placeholder="hello@example.com"
                     className={'contact_right_input'}
                     aria-invalid={emailError}
@@ -163,6 +192,7 @@ export const Contact = () => {
                   {emailError && (
                     <p
                       id="contact-email-error"
+                      role="alert"
                       className={'mono_label_block field_error'}
                     >
                       이메일 형식을 확인해주세요.
@@ -177,8 +207,11 @@ export const Contact = () => {
                   <textarea
                     id="contact-message"
                     name="message"
+                    maxLength={2000}
+                    aria-required="true"
                     value={form.message}
                     onChange={handleChange}
+                    onBlur={handleBlur}
                     placeholder="안녕하세요!"
                     rows={5}
                     className={'contact_right_input'}
@@ -187,13 +220,22 @@ export const Contact = () => {
 
                 {sendError && (
                   <p className={'field_error'} role="alert">
-                    메시지 전송에 실패했습니다. 잠시 후 다시 시도해주세요.
+                    메시지 전송에 실패했습니다. 잠시 후 다시 시도하시거나{' '}
+                    <a
+                      className="field_error_link"
+                      href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+                        `[문의] ${form.name}님의 메시지`,
+                      )}&body=${encodeURIComponent(form.message)}`}
+                    >
+                      {CONTACT_EMAIL}
+                    </a>
+                    로 직접 보내주세요. 작성한 내용은 메일에 그대로 담깁니다.
                   </p>
                 )}
 
                 {!sending && !emailError && missingField && (
-                  <p className={'mono_muted contact_right_hint'}>
-                    {missingField}을(를) 입력해주세요.
+                  <p className={'contact_right_hint'} role="status">
+                    {missingField} 입력해주세요.
                   </p>
                 )}
 

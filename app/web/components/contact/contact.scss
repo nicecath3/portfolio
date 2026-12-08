@@ -43,6 +43,13 @@
   &:hover {
     color: var(--accent-cyan);
   }
+
+  // 터치 기기에서는 링크 높이를 44px로 확보
+  @media (pointer: coarse) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 
 
@@ -129,7 +136,14 @@
 }
 
 .contact_right_hint {
+  color: var(--text-muted);
   font-size: 0.78rem;
+}
+
+.field_error_link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .contact_right_reset {

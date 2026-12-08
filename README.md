@@ -40,7 +40,7 @@
 ## 📁 프로젝트 구조
 
 ```
-middleware.ts                 # "/" 요청을 "/web"으로 리다이렉트
+next.config.ts                # redirects(): "/" 요청을 "/web"으로 리다이렉트
 app/
 ├── layout.tsx              # 루트 레이아웃, metadata 설정
 ├── sitemap.ts              # 사이트맵 자동 생성

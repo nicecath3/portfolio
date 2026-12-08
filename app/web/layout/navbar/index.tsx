@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { navItems } from '@/app/web/layout/navbar/support';
 
 import './navbar.scss';
@@ -8,6 +8,7 @@ import './navbar.scss';
 export const NavBar = () => {
   const [active, setActive] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const sections = document.querySelectorAll('section[id]');
@@ -40,14 +41,23 @@ export const NavBar = () => {
       if (e.key === 'Escape') setMenuOpen(false);
     };
 
+    // 터치 기기엔 Esc가 없으니 메뉴 바깥을 누르면 닫힘
+    const handlePointer = (e: PointerEvent) => {
+      if (!navRef.current?.contains(e.target as Node)) setMenuOpen(false);
+    };
+
     document.addEventListener('keydown', handleKey);
-    return () => document.removeEventListener('keydown', handleKey);
+    document.addEventListener('pointerdown', handlePointer);
+    return () => {
+      document.removeEventListener('keydown', handleKey);
+      document.removeEventListener('pointerdown', handlePointer);
+    };
   }, [menuOpen]);
 
   return (
-    <nav className="nav_style">
+    <nav className="nav_style" ref={navRef}>
       <div className="nav_container">
-        <a href="#" className="nav_logo">
+        <a href="#about" className="nav_logo">
           <span className="nav_logo_mark">KGR</span>
           <span>portfolio board</span>
         </a>

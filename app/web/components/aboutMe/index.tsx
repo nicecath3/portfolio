@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import './aboutMe.scss';
 import { CodeLine } from '@/app/web/components/aboutMe/code_line';
 import {
@@ -9,12 +9,28 @@ import {
   roles,
 } from '@/app/web/components/aboutMe/suppoprt';
 
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+
+const subscribeReducedMotion = (onChange: () => void) => {
+  const mq = window.matchMedia(REDUCED_MOTION_QUERY);
+  mq.addEventListener('change', onChange);
+  return () => mq.removeEventListener('change', onChange);
+};
+
 export const AboutMe = () => {
+  // 움직임 줄이기 설정이면 타이핑 루프 없이 첫 역할을 고정 표시
+  const reducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    () => window.matchMedia(REDUCED_MOTION_QUERY).matches,
+    () => false,
+  );
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayed, setDisplayed] = useState('');
   const [typing, setTyping] = useState(true);
 
   useEffect(() => {
+    if (reducedMotion) return;
+
     const current = roles[roleIndex];
     let timeout: NodeJS.Timeout;
 
@@ -38,7 +54,7 @@ export const AboutMe = () => {
       }
     }
     return () => clearTimeout(timeout);
-  }, [displayed, typing, roleIndex]);
+  }, [displayed, typing, roleIndex, reducedMotion]);
 
   return (
     <section id="about" className="about_me">
@@ -50,8 +66,12 @@ export const AboutMe = () => {
           </h1>
 
           <div className={'about_me_sub_title'}>
-            <span className={'text1'}>{`I'm a `}</span>
-            <span className="cursor-blink text2">{displayed}</span>
+            {/* 화면낭독기에는 계속 바뀌는 타이핑 대신 고정 문장을 읽힘 */}
+            <span className="sr-only">{`I'm a ${roles[0]}`}</span>
+            <span className={'text1'} aria-hidden="true">{`I'm a `}</span>
+            <span className="cursor-blink text2" aria-hidden="true">
+              {reducedMotion ? roles[0] : displayed}
+            </span>
           </div>
 
           <p className={'about_me_context'}>

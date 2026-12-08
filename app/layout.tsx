@@ -1,15 +1,23 @@
-import { Geist, Geist_Mono } from 'next/font/google';
+import { JetBrains_Mono, Noto_Sans_KR, Space_Grotesk } from 'next/font/google';
 import './globals.css';
 import { Metadata } from 'next';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+// 본문(라틴): Space Grotesk / 코드·라벨: JetBrains Mono — DESIGN.md 타이포 규칙
+const spaceGrotesk = Space_Grotesk({
+  variable: '--font-space-grotesk',
   subsets: ['latin'],
 });
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const jetbrainsMono = JetBrains_Mono({
+  variable: '--font-jetbrains-mono',
   subsets: ['latin'],
+});
+
+// 위 두 폰트에 한글 글리프가 없어 한글은 Noto Sans KR로 받음 (unicode-range로 필요한 조각만 로드)
+const notoSansKr = Noto_Sans_KR({
+  variable: '--font-noto-sans-kr',
+  subsets: ['latin'],
+  preload: false,
 });
 
 const jsonLd = {
@@ -29,7 +37,7 @@ export default function RootLayout({
   return (
     <html
       lang="ko"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} ${notoSansKr.variable} h-full antialiased`}
     >
       <head>
         <script

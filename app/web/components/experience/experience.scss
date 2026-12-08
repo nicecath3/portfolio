@@ -168,7 +168,8 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 16px 24px;
+    // 닫기 버튼 44px + 상하 10px = 65px → 위쪽 여백(72px/모바일 72px) 안에 들어감
+    padding: 10px 24px;
     background: rgba(5, 8, 16, 0.85);
     border-bottom: 1px solid var(--border);
   }
@@ -190,8 +191,8 @@
     border: 1px solid var(--border);
     color: var(--text-secondary);
     border-radius: 4px;
-    width: 28px;
-    height: 28px;
+    width: 44px;
+    height: 44px;
     cursor: pointer;
 
     &:hover {
@@ -254,7 +255,7 @@
   }
 
   .lightbox {
-    padding: 64px 12px 12px;
+    padding: 72px 12px 12px;
 
     &__nav {
       width: 44px;

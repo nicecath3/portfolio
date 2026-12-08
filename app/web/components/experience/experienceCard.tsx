@@ -56,7 +56,7 @@ export const ExperienceCard = (props: propsType) => {
 
             return (
               <div className="experience-ticket" key={pIdx}>
-                <p className="experience-ticket__name">{project.name}</p>
+                <h4 className="experience-ticket__name">{project.name}</h4>
 
                 <ul className="experience-ticket__tasks">
                   {project.tasks.map((task) => (

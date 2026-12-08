@@ -7,7 +7,7 @@
 이슈 트래커 / 지라-린어(Jira·Linear) 보드. 포트폴리오를 "채용 담당자가 매일 쓰는 이슈 트래커" 언어로 번역한다: 섹션은 보드 컬럼, 경력·프로젝트 항목은 티켓 카드, 정량 임팩트는 계기판 숫자처럼 강조한다.
 
 - **THESIS**: 포트폴리오를 자기소개가 아니라 "심사 가능한 보드"로 제시한다. 흔한 다크모드 터미널 포트폴리오(이 카테고리의 기본값)는 피하고, 평가자가 실제로 매일 보는 업무 도구의 문법을 쓴다.
-- **OWN-WORLD**: 어두운 네이비(`--bg-primary #050810`) 바탕에 파란 액센트(`--accent-cyan #4c9aff`, 글로우 효과용 `--accent-cyan-rgb`)가 상태·링크·브랜드를 전담. 상태 컬러는 "완료/긍정" 하나로 통일한 `--status-done #36b37e`(글로우용 `--status-done-rgb` 포함)와 에러/실패 `--status-error #ff6b6b` 두 가지뿐 — 이전에 별도로 존재했던 네온 그린(`--accent-green #00ff88`)은 같은 의미의 색이 두 종류로 갈라져 있던 것을 확인하고 2026-12 정리에서 `--status-done`으로 통합·제거함. 타이포는 기존 Space Grotesk(본문)·JetBrains Mono(라벨, 코드)를 유지 — 이미 개발 도구 문맥에 맞아 교체하지 않음.
+- **OWN-WORLD**: 어두운 네이비(`--bg-primary #050810`) 바탕에 파란 액센트(`--accent-cyan #4c9aff`, 글로우 효과용 `--accent-cyan-rgb`)가 상태·링크·브랜드를 전담. 상태 컬러는 "완료/긍정" 하나로 통일한 `--status-done #36b37e`(글로우용 `--status-done-rgb` 포함)와 에러/실패 `--status-error #ff6b6b` 두 가지뿐 — 이전에 별도로 존재했던 네온 그린(`--accent-green #00ff88`)은 같은 의미의 색이 두 종류로 갈라져 있던 것을 확인하고 2026-12 정리에서 `--status-done`으로 통합·제거함. 타이포는 기존 Space Grotesk(본문)·JetBrains Mono(라벨, 코드)를 유지 — 이미 개발 도구 문맥에 맞아 교체하지 않음. 세 폰트 모두 `app/layout.tsx`에서 `next/font/google`로 자가 호스팅하며, 두 폰트에 한글 글리프가 없어 한글은 Noto Sans KR이 받는다(`--font-sans`·`--font-mono` 스택의 두 번째 항목).
 - **STORY**: 방문자는 보드를 훑으며 "티켓"마다 상태(배포됨/비공개)와 실무 임팩트 수치를 읽고, Live/GitHub 버튼으로 바로 검증한다.
 - **FIRST VIEWPORT**: 히어로를 "EPIC 티켓"으로 제시 — 좌측 타이핑 소개, 우측 `developer.tsx` 코드 카드에 이슈 키 칩(`KGR-1`)을 붙여 세계관을 즉시 드러낸다.
 - **FORM**: `impeccable concept-seed --scope direction`의 롤에서 카탈로그 챌린저 6개(야경 도시, 잠든 도시, 스티커 앨범, 방송 신호 장애, CRT 아케이드, 세븐 세그먼트)는 채용 담당자의 세계에서 나온 것이 아니라 모두 기각(declined)했고, 직접 도출한 그라운디드 후보 7개 중 5번째(이슈 트래커/지라 보드)가 배정(assigned)되었다. IMPECCABLE'S PICK(배포 대시보드/CI 파이프라인)은 채팅에서 사용자에게 제시했으나 사용자가 추천안(이슈 트래커)을 선택.

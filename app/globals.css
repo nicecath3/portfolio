@@ -15,8 +15,8 @@
   --status-done: #36b37e;
   --status-done-rgb: 54, 179, 126;
   --status-error: #ff6b6b;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
-  --font-sans: 'Space Grotesk', 'Syne', sans-serif;
+  --font-mono: var(--font-jetbrains-mono), var(--font-noto-sans-kr), monospace;
+  --font-sans: var(--font-space-grotesk), var(--font-noto-sans-kr), sans-serif;
 }
 
 * {
@@ -32,6 +32,20 @@ body {
   color: var(--text-primary);
   font-family: var(--font-sans);
   overflow-x: hidden;
+  /* 한글은 어절 단위로 줄바꿈, 긴 URL·이메일만 필요할 때 끊음 */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 브라우저 기본 표면을 팔레트로: 키보드 포커스 링, 텍스트 선택 */
+:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(var(--accent-cyan-rgb), 0.35);
+  color: var(--text-primary);
 }
 
 /* Scrollbar */
@@ -39,28 +53,11 @@ body {
 ::-webkit-scrollbar-track { background: var(--bg-primary); }
 ::-webkit-scrollbar-thumb { background: var(--accent-blue); border-radius: 2px; }
 
-/* Grid background */
-.grid-bg {
-  background-image:
-          linear-gradient(rgba(99, 179, 237, 0.03) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(99, 179, 237, 0.03) 1px, transparent 1px);
-  background-size: 60px 60px;
-}
-
-/* Glow effects */
-.glow-blue { text-shadow: 0 0 20px rgba(99, 179, 237, 0.6); }
-.glow-cyan { text-shadow: 0 0 20px rgba(var(--accent-cyan-rgb), 0.6); }
-.glow-green { text-shadow: 0 0 20px rgba(0, 255, 136, 0.6); }
-
 .border-glow {
   border: 1px solid var(--border);
   box-shadow: 0 0 20px rgba(99, 179, 237, 0.05), inset 0 0 20px rgba(99, 179, 237, 0.02);
 }
 
-.border-glow:hover {
-  border-color: var(--border-glow);
-  box-shadow: 0 0 30px rgba(99, 179, 237, 0.15), inset 0 0 30px rgba(99, 179, 237, 0.05);
-}
 
 /* Terminal cursor blink */
 @keyframes blink {
@@ -84,17 +81,6 @@ body {
     animation: none;
     opacity: 1;
   }
-}
-
-/* Noise texture overlay */
-.noise::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 999;
-  opacity: 0.4;
 }
 
 /* Line decoration */

@@ -16,14 +16,16 @@ import { Experience } from '@/app/web/components/experience';
 
 export default function Home() {
   return (
-    <main>
+    <>
       <NavBar />
-      <AboutMe />
-      <Skills />
-      <Experience />
-      <Projects />
-      <Contact />
+      <main>
+        <AboutMe />
+        <Skills />
+        <Experience />
+        <Projects />
+        <Contact />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

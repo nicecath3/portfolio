@@ -28,7 +28,7 @@
     right: 5%;
     width: 400px;
     height: 400px;
-    background: radial-gradient(circle, rgba(0, 255, 136, 0.04) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(var(--status-done-rgb), 0.04) 0%, transparent 70%);
     pointer-events: none;
   }
 
@@ -49,8 +49,7 @@
   font-weight: 700;
   line-height: 1.05;
   margin-bottom: 16px;
-  opacity: 0;
-  animation: fadeInUp 0.7s ease 0.2s forwards;
+  // LCP 요소라 첫 페인트부터 보이게 둠 (페이드인은 아래 보조 요소에만)
 
   .text1{
     color: var(--text-secondary);

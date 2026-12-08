@@ -22,7 +22,8 @@
 .project_card {
   background: var(--bg-card);
   border-radius: 8px;
-  padding: 24px;
+  // 아래 링크가 44px 터치 영역을 가져 글자 아래에 이미 ~13px 여백이 있음 → 그만큼 덜어냄
+  padding: 24px 24px 11px;
   display: flex;
   flex-direction: column;
   gap: 14px;

@@ -67,7 +67,7 @@ export const ExperienceCard = (props: propsType) => {
                   ))}
                 </ul>
 
-                <div className="tech-tags experience-ticket__tags">
+                <div className="tech-tags tech-tags--quiet experience-ticket__tags">
                   {project.stack.map((tech) => (
                     <span key={tech} className="tech-badge">
                       {tech}

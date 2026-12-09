@@ -102,4 +102,25 @@ export const projects: projectType[] = [
     github: 'https://github.com/nicecath3/stock-calendar',
     live: 'https://kgrstock.vercel.app',
   },
+  {
+    id: '06',
+    title: '잇다 — 팀 일정 캘린더',
+    description: [
+      '반복 일정(이 일정만·이후·전체 수정), 시간대·서머타임, 공휴일·음력을 라이브러리 없이 직접 계산',
+      '끌어서 옮기기·되돌리기, 직접 만든 가상 스크롤로 일정 1만 개 목록 전환 2.1초 → 0.13초',
+      'Supabase RLS 권한·트랜잭션 저장·동시 수정 충돌 감지·실시간 반영, 단위·DB·E2E 테스트',
+    ],
+    stack: [
+      'Next.js',
+      'TypeScript',
+      'Supabase',
+      'Storybook',
+      'Vitest',
+      'Playwright',
+      'GitHub',
+      'Vercel',
+    ],
+    github: 'https://github.com/nicecath3/team-calendar',
+    live: 'https://kgrcalendar.vercel.app',
+  },
 ];
